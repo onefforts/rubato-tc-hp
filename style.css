@@ -1,0 +1,248 @@
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* ページ上部ナビ（トップナビ） */
+.top-nav {
+  width: 100%;
+  background-color: #6096fa;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.top-nav ul {
+  margin: 0;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+}
+.top-nav a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.top-nav a:hover { text-decoration: underline; }
+
+/* メインコンテンツ */
+.main {
+  padding: 10px 22px;
+  border: 2px solid #6096fa;
+  border-radius: 8px;
+  max-width: 1180px; /* PCで横幅を広げる */
+  margin: 0 auto 50px; /* ナビと詰めて表示 */
+  background: #ffffff;
+}
+
+/* ナビが重なる場合に備えて、ナビ直下の main 領域を調整するショートカット */
+.top-nav + .main { margin-top: 0; }
+
+h1, h2, h3 {
+  color: #333;
+}
+/* ルバートテニスクラブタイトル */
+h1.main_title {
+  text-align: center;
+  color: #0905f8;
+  margin-bottom: 10px;
+  background: #a8e063 ;
+  padding: 20px ;
+  border-radius: 5px;
+
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* 音符を左側に追加 */
+h1.main_title::before {
+  content: "🎵";
+  margin-right: 8px;
+}
+
+/* テニスラケットを右側に追加 */
+h1.main_title::after {
+  content: "🎾";
+  margin-left: 8px;
+}
+/* h2見出しに背景色を追加 */
+h2 {
+  background-color: #e3f2fd;  
+  padding: 15px 20px;
+  border-left: 5px solid #6096fa;
+  border-radius: 5px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+/* class="title" のh2は背景なし */
+h2.title {
+  background-color: transparent;
+  border-left: none;
+}
+
+/* 紹介2カラムレイアウト */
+.firstview { 
+  display: flex; 
+  gap: 40px; 
+  align-items: flex-start; 
+  margin-top: 5px; 
+  flex-wrap: nowrap;
+  /* 背景画像: images/hero-music.jpg を配置 */
+  background: url("images/hero-music.jpg") center top/cover no-repeat;
+  position: relative; /* overlay 用に相対位置を確保 */
+  padding: 36px 38px 28px;
+  border-radius: 12px;
+
+}
+/* 背景を薄くするオーバーレイ（白で洗いをかける） */
+.firstview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255,255,255,0.8); /* 透明度を調整（0.0〜1.0） */
+  pointer-events: none;
+  z-index: 0;
+}
+.firstview > * { position: relative; z-index: 1; }
+
+.firstview h2.title { 
+  color: #1a0bf0;
+  position: relative;
+ }
+/* h2.title の上下にミニテニス画像を並べる */
+.firstview h2.title::before,
+.firstview h2.title::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 28px; /* 画像の高さに合わせ調整 */
+  background-image: url("images/teniMINI.png");
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: 26px 26px; /* 1つのアイコンのサイズ */
+}
+
+.firstview p { 
+  color: #111011; 
+  opacity: 0.95; 
+}
+.cta { background:
+   #6096fa; 
+   color: #fff; 
+   border-radius:6px; 
+   padding: 10px 18px; 
+  }
+.firstview-left {
+  background-color: #fafafa;
+   align-items: center;   /* ←縦中央配置 */
+  justify-content: center; /* ←横中央（必要なら） */
+  padding: 0; /* 内側余白を消す（画像が縮む原因） */
+  width: 100%;
+  aspect-ratio: 4 / 3; /* ←画像の縦横比を指定 */
+  border-radius: 8px;
+  flex: 1; 
+}
+
+.firstview-right { flex: 1; }
+.firstview-right h2 { margin: 0 0 8px; }
+
+/* H3直後のリスト余白圧縮 */
+.firstview-right h3 + ul { margin-top: 0; }
+.highlight-list li {
+  font-size: 1.15em;
+  margin-bottom: 8px;
+  color: #0e0af1;
+}
+.highlight-list li strong {
+  color: #3407fa; /* 赤色強調 */
+}
+
+@media (max-width: 900px) {
+  .firstview { flex-direction: column; gap: 24px; }
+}
+p {
+  margin-bottom: 20px;
+}
+
+h3 {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+a {
+  color: #0905f8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+@media (min-width: 640px) {
+	.c-form__item {
+		flex-wrap: nowrap;
+	}
+	.c-form__label {
+		width: 40%;
+	}
+	.c-form__input {
+		width: 55%;
+	}
+}
+
+/* フォーム埋め込み用コンテナ */
+.form-container {
+  max-width: 900px;
+  margin: 18px auto 40px;
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  border: 1px solid rgba(96,150,250,0.08);
+}
+.form-container iframe {
+  width: 100%;
+  border: 0;
+  min-height: 600px; /* 必要に応じて高さを調整してください */
+}
+@media (max-width: 480px) {
+  .form-container iframe { min-height: 720px; }
+}
+/* Googleカレンダー（iframe）をコンテナ幅にフィットさせる */
+.main iframe {
+  display: block;  /*親要素（.main）の幅に沿って配置されるようにする。*/
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3; /* 800x600 の比率 */
+  height: auto;       /* 幅に合わせて高さも調整 */
+}
+
+/* ========================================
+   レスポンシブ対応（スマホ・タブレット）
+   ======================================== */
+
+/* タブレット以下（768px以下） */
+@media screen and (max-width: 768px) {
+  .top-nav ul { flex-wrap: wrap; gap: 12px; padding: 10px; }
+  .main { margin: 64px auto 24px; padding: 10px; }
+  .firstview { flex-direction: column; gap: 24px; }
+}
+
+/* スマホ（480px以下） */
+@media screen and (max-width: 480px) {
+  .top-nav ul { flex-direction: column; gap: 6px; align-items: center; }
+  .top-nav a { font-size: 0.85rem; padding: 6px 8px; }
+  .main { margin: 72px 10px 24px; }
+}
